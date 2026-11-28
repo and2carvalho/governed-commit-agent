@@ -17,10 +17,24 @@ Agent: git add . && git commit -m "fix" && git push
        → Also commits: .env, secrets, unrelated refactors, debug code
 ```
 
+No review, no diff control, no proof that what was committed matches what was approved.
+
 ## The Solution: Governed Commit
 
 ```
 Agent proposes commit → Human reviews diff + message → Approves EXACT delta → System commits → Reconciles
+```
+
+```mermaid
+flowchart LR
+    A[Agent proposes commit] --> B{Human reviews diff + message}
+    B -- Approved --> C[System commits]
+    B -- Rejected / Modified --> D[Blocked or amended]
+    C --> E[Byte-level reconciliation: approved === committed]
+    E --> F[Commit hash + audit proof]
+    style B fill:#f96,stroke:#333
+    style D fill:#f66,stroke:#333,color:#fff
+    style E fill:#6f6,stroke:#333,color:#fff
 ```
 
 **Key properties:**
@@ -37,10 +51,10 @@ npm install
 npm run build
 ```
 
-## Quick Start
+## How to run
 
 ```bash
-# Run interactive demo
+# Run interactive demo (4 scenarios: propose, approve with modification, commit with reconciliation, reject dangerous commit)
 npm run demo
 
 # CLI usage (after build)
@@ -53,6 +67,7 @@ governed-commit commit gc-abc123
 
 ### CommitProposal
 What the agent wants to commit:
+
 ```typescript
 {
   message: "feat: add authentication\n\n- Login endpoint\n- JWT middleware",
@@ -67,6 +82,7 @@ What the agent wants to commit:
 
 ### CommitApproval
 Human review decision:
+
 ```typescript
 {
   proposalId: "gc-123",
@@ -81,6 +97,7 @@ Human review decision:
 
 ### CommitResult
 Proof of reconciliation:
+
 ```typescript
 {
   status: "committed",
@@ -117,6 +134,7 @@ Proof of reconciliation:
 ## Integration with AI Coding Agents
 
 ### Codex / Claude Code
+
 ```bash
 # Agent proposes via tool call
 propose_commit({
@@ -147,7 +165,7 @@ Adapted for **Vercel AI SDK + simple-git**.
 |---------|-------------|
 | [authority-by-selection](https://github.com/and2carvalho/authority-by-selection) | Execution reconciliation blocks prompt injection |
 | [transparency-protocol](https://github.com/and2carvalho/transparency-protocol) | Sigstore-style transparency log |
-| [agent-room-demo](https://github.com/and2carvalho/agent-room-demo) | Multi-agent comm with loop protection |
+| [agent-room-demo](https://github.com/and2carvalho/agent-room-demo) | Multi-Agent Comm with loop protection |
 
 ## License
 
